@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wandr</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>wandr</h1>
+<p class="desc">Map journal for memorable walks</p>
+<div class="forknote">This is a fork of <a href="https://github.com/moralesbang/wandr">moralesbang/wandr</a>, kept for reference and contributions. It is not an original project.</div>
+<article><h1>Wandr</h1>
+<p>A web map journal for walks. After a walk, you place what caught your eye on a map, each find with a note or a photo, and optionally draw the route you want to repeat. When you want to, you share only the finds and the stretch you choose, through a link that opens without an account and that you can revoke at any time.</p>
+<p>A portfolio project, built to practice senior software engineering with AI-assisted development. The <a href="factory/README.md">factory</a>, the agentic system that takes an issue to a pull request, is half of the project: its first goal is to show how such a system is built while the whole project is managed with AI.</p>
+<h2>Docs</h2>
+<ul>
+<li><a href="docs/01-product-brief.md">Product brief</a>: the problem, who it's for and what Wandr does.</li>
+<li><a href="docs/02-mvp-scope.md">MVP scope</a>: what the MVP includes and leaves out, and how it's verified.</li>
+<li><a href="docs/03-design-brief.md">Design brief</a>: how Wandr feels, speaks and looks, and the UX problems its design must solve.</li>
+<li><a href="docs/04-flows.md">Flows</a>: the MVP's screens, how people move through them, and what each shows in every state.</li>
+<li><a href="docs/05-architecture.md">Architecture</a>: how Wandr is built, its data and API, and why each piece was chosen.</li>
+<li><a href="knowledge/README.md">Knowledge</a>: the standards its code is written to.</li>
+</ul>
+<h2>Run it locally</h2>
+<p>You need <a href="https://bun.sh" rel="nofollow">Bun</a> 1.4, Node 26 (oxlint's plugin runs in it) and Docker.</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">bun install
+cp apps/api/.env.example apps/api/.env
+bun run services     <span class="pl-c"><span class="pl-c">#</span> Postgres and an S3-compatible bucket, in Docker</span>
+bun run db:migrate
+bun run dev          <span class="pl-c"><span class="pl-c">#</span> the API on :3000, the SPA on Vite's port</span></pre></div>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">bun run lint</code> · <code class="notranslate">bun run typecheck</code> · <code class="notranslate">bun run test</code> · <code class="notranslate">bun run build</code></td>
+<td>What CI runs on every pull request</td>
+</tr>
+<tr>
+<td><code class="notranslate">bun run e2e</code></td>
+<td>Playwright against the built SPA served by the API</td>
+</tr>
+<tr>
+<td><code class="notranslate">bun run format</code></td>
+<td>oxfmt over the repo</td>
+</tr>
+<tr>
+<td><code class="notranslate">bun run codegen</code></td>
+<td>Regenerates <code class="notranslate">apps/api/openapi.json</code> and the SPA's API types; commit both</td>
+</tr>
+<tr>
+<td><code class="notranslate">bun run --cwd apps/api db:generate</code></td>
+<td>A new migration from the Drizzle schema</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table></article>
+<footer><a href="https://github.com/ZiadtahaM/wandr">View on GitHub</a></footer>
+</main></body></html>
